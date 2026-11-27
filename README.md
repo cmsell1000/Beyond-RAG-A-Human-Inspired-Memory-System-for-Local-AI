@@ -1,3 +1,19 @@
+## Development Background and Conceptual Breakthrough
+
+Our original memory system achieved regression results above 90% using a smaller Qwen3.5 9B language model. However, transitioning to the larger Gemma 4 26B-A4B model running through PolyStrata exposed additional memory retrieval and interpretation weaknesses.
+
+During development, we struggled to find a reliable balance between retaining information, retrieving relevant memories, and preventing outdated or incorrect information from influencing responses.
+
+A significant conceptual breakthrough came from examining how humans manage memory. Rather than treating memories as simply remembered or forgotten, we proposed distinguishing active, dormant, suppressed, superseded, and deliberately forgotten information.
+
+This changed our development approach. Instead of relying primarily on semantic similarity and retrieval thresholds, we began treating memory accessibility and factual validity as separate properties.
+
+The resulting architecture incorporates these principles alongside source verification, contextual retrieval, correction handling, and historical preservation.
+
+Our accepted implementation subsequently passed 396 of 408 regression tests (97.1%).
+
+Although further testing is necessary to isolate the contribution of each individual mechanism, this conceptual change was an important turning point in the development of our memory system.
+
 # Beyond RAG: A Human-Inspired Memory System for Local AI
 
 While developing Angelica, a privately hosted local AI assistant, we encountered several problems with conventional AI memory retrieval.
